@@ -6,15 +6,15 @@
 
 基于 Kotlin 与 Jetpack Compose 的第三方酷安客户端，采用 miuix 界面。
 
-[![Release](https://img.shields.io/github/v/release/KiritoXDone/c001apk?style=flat-square&color=2E7D32)](https://github.com/KiritoXDone/c001apk/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/KiritoXDone/c001apk/total?style=flat-square&color=1E88E5)](https://github.com/KiritoXDone/c001apk/releases)
-[![Stars](https://img.shields.io/github/stars/KiritoXDone/c001apk?style=flat-square&color=F9A825)](https://github.com/KiritoXDone/c001apk/stargazers)
-[![Build](https://img.shields.io/github/actions/workflow/status/KiritoXDone/c001apk/build-release.yml?branch=main&style=flat-square&label=Build)](https://github.com/KiritoXDone/c001apk/actions/workflows/build-release.yml)
+[![Release](https://img.shields.io/github/v/release/Aioprh/c001apk?style=flat-square&color=2E7D32)](https://github.com/Aioprh/c001apk/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Aioprh/c001apk/total?style=flat-square&color=1E88E5)](https://github.com/Aioprh/c001apk/releases)
+[![Stars](https://img.shields.io/github/stars/Aioprh/c001apk?style=flat-square&color=F9A825)](https://github.com/Aioprh/c001apk/stargazers)
+[![Build](https://img.shields.io/github/actions/workflow/status/Aioprh/c001apk/build-release.yml?branch=main&style=flat-square&label=Build)](https://github.com/Aioprh/c001apk/actions/workflows/build-release.yml)
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#下载)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-607D8B?style=flat-square)](LICENSE)
 
-[下载](https://github.com/KiritoXDone/c001apk/releases/latest) · [更新记录](.github/CHANGELOG.md) · [问题反馈](https://github.com/KiritoXDone/c001apk/issues) · [构建指南](docs/BUILDING.md)
+[下载](https://github.com/Aioprh/c001apk/releases/latest) · [更新记录](.github/CHANGELOG.md) · [问题反馈](https://github.com/Aioprh/c001apk/issues) · [构建指南](docs/BUILDING.md)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 ## 下载
 
-从 [Releases](https://github.com/KiritoXDone/c001apk/releases/latest) 下载最新 APK。支持 **Android 7.0 及以上的 ARM64 设备**；模糊效果需要 Android 13 及以上，并在设置中手动开启。
+从 [Releases](https://github.com/Aioprh/c001apk/releases/latest) 下载最新 APK。支持 **Android 7.0 及以上的 ARM64 设备**；模糊效果需要 Android 13 及以上，并在设置中手动开启。
 
 - 应用内更新入口：**设置 → 关于 → 应用更新**。
 - 包名：`com.example.c001apk.compose`。同包名、同签名的版本可覆盖升级并保留数据，其他客户端的数据不会自动迁移。
@@ -59,7 +59,7 @@
 需要 **Python 3.12 及以上**和 Android SDK。克隆完整 Git 历史，通过 `ANDROID_HOME` 或 `local.properties` 的 `sdk.dir` 指定 SDK 路径；脚本优先使用 `build/jdk/` 的便携 JDK 21，也支持 `JAVA_HOME` 指定的 JDK 21，缺失时自动下载。
 
 ```sh
-git clone https://github.com/KiritoXDone/c001apk.git
+git clone https://github.com/Aioprh/c001apk.git
 cd c001apk
 python scripts/prebuild.py
 python scripts/build.py build-apk --build-type debug
@@ -71,7 +71,7 @@ SDK 组件、Release 签名、测试和发布流程见[构建指南](docs/BUILDI
 
 ## 参与贡献
 
-欢迎提交 [Issue](https://github.com/KiritoXDone/c001apk/issues) 或 Pull Request。报告问题前请先搜索已有 Issue，并提供应用版本、设备型号、Android 版本和复现步骤；附图或日志中的账号凭据、Cookie 和设备标识请先移除。
+欢迎提交 [Issue](https://github.com/Aioprh/c001apk/issues) 或 Pull Request。报告问题前请先搜索已有 Issue，并提供应用版本、设备型号、Android 版本和复现步骤；附图或日志中的账号凭据、Cookie 和设备标识请先移除。
 
 每个 PR 尽量只处理一个问题，说明改动目的和测试方式。项目约定见 [AGENTS.md](AGENTS.md)，提交、版本和合并请求技能保存在 `.codex/skills/` 与 `.claude/skills/`。移植上游代码时请注明来源与提交，保留原有版权和许可声明。
 

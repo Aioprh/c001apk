@@ -171,7 +171,7 @@ fun AboutScreen(
                     BasicListItem(
                         leadingImageVector = MiuixIcons.WorldClock,
                         headlineText = stringResource(R.string.settings_about_project_home),
-                        supportingText = "KiritoXDone/c001apk",
+                        supportingText = BuildConfig.UPDATE_REPOSITORY,
                         onClick = { context.openInBrowser(URL_PROJECT) },
                     )
                     BasicListItem(

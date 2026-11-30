@@ -30,6 +30,11 @@ fun MiuixScaffold(
     contentWindowInsets: WindowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout),
     topBarScrollRequests: MutableSharedFlow<Unit>? = null,
     content: @Composable (PaddingValues) -> Unit,
+    /**
+     * Overlay content drawn after [content] and outside the backdrop recording pass, so glass
+     * surfaces placed here can sample the page behind them instead of themselves.
+     */
+    floatingContent: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     // WebView's hardware compositor must draw once, outside the backdrop recording pass.
     val backdrop = rememberBarBackdrop(blurBars)
@@ -96,13 +101,21 @@ fun MiuixScaffold(
             containerColor = containerColor,
             contentWindowInsets = contentWindowInsets,
         ) { padding ->
-            Box(
-                Modifier.fillMaxSize()
-                    .then(
-                        backdrop?.recordModifier() ?: Modifier,
-                    ),
-            ) {
-                content(padding)
+            val overlay = floatingContent
+            Box(Modifier.fillMaxSize()) {
+                Box(
+                    Modifier.fillMaxSize()
+                        .then(
+                            backdrop?.recordModifier() ?: Modifier,
+                        ),
+                ) {
+                    content(padding)
+                }
+                if (overlay != null) {
+                    CompositionLocalProvider(LocalBarBackdrop provides backdrop) {
+                        overlay()
+                    }
+                }
             }
         }
     }

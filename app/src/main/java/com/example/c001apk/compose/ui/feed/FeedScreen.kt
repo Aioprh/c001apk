@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +59,7 @@ import com.example.c001apk.compose.ui.component.ArticleItem
 import com.example.c001apk.compose.ui.component.BackButton
 import com.example.c001apk.compose.ui.component.FeedListEntry
 import com.example.c001apk.compose.ui.component.FooterCard
+import com.example.c001apk.compose.ui.component.LiquidGlassFab
 import com.example.c001apk.compose.ui.component.ItemCard
 import com.example.c001apk.compose.ui.component.LocalMarkdownRaw
 import com.example.c001apk.compose.ui.component.pullToRefreshTexts
@@ -89,7 +89,6 @@ import com.example.c001apk.compose.util.makeToast
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.ExpandMore
@@ -495,6 +494,24 @@ fun FeedScreen(
                         },
                     )
                 },
+                floatingContent = {
+                    if (viewModel.feedState is LoadingState.Success && isLogin && filterData?.isVoteFeed != true) {
+                        LiquidGlassFab(
+                            onClick = openReplyEditor,
+                            modifier =
+                                Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .navigationBarsPadding()
+                                    .padding(end = 20.dp, bottom = 24.dp),
+                        ) {
+                            Icon(
+                                MiuixIcons.Glass.Reply,
+                                contentDescription = stringResource(R.string.feed_reply_action),
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                    }
+                },
             ) { paddingValues ->
                 top.yukonga.miuix.kmp.basic.PullToRefresh(
                     refreshTexts = pullToRefreshTexts(),
@@ -807,30 +824,6 @@ fun FeedScreen(
                                 isFeed = true,
                             )
                         }
-                    }
-                }
-            }
-
-            // 右下角悬浮回复按钮，替代原顶栏回复入口
-            if (viewModel.feedState is LoadingState.Success && isLogin && filterData?.isVoteFeed != true) {
-                Surface(
-                    onClick = openReplyEditor,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .navigationBarsPadding()
-                        .padding(end = 20.dp, bottom = 24.dp)
-                        .size(56.dp),
-                    shape = CircleShape,
-                    color = MiuixTheme.colorScheme.primary,
-                    contentColor = MiuixTheme.colorScheme.onPrimary,
-                    shadowElevation = 6.dp,
-                ) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Icon(
-                            MiuixIcons.Glass.Reply,
-                            contentDescription = stringResource(R.string.feed_reply_action),
-                            modifier = Modifier.size(24.dp),
-                        )
                     }
                 }
             }

@@ -27,7 +27,7 @@ val appVersion = providers.gradleProperty("appVersion").orElse("1.7.5").get()
 require(Regex("[0-9]+\\.[0-9]+\\.[0-9]+").matches(appVersion))
 
 val updateRepository =
-    providers.gradleProperty("updateRepository").orElse("KiritoXDone/c001apk").get()
+    providers.gradleProperty("updateRepository").orElse("Aioprh/c001apk").get()
 
 require(
     Regex("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+").matches(updateRepository),
