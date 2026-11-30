@@ -37,7 +37,11 @@ fun MiuixScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     // WebView's hardware compositor must draw once, outside the backdrop recording pass.
-    val backdrop = rememberBarBackdrop(blurBars)
+    // Pages with a floating glass surface always record the backdrop, even when the user turned
+    // the blurred bars off, so that surface can still refract the page; the bars themselves stay
+    // opaque unless blurBars is enabled.
+    val backdrop = rememberBarBackdrop(blurBars || floatingContent != null)
+    val barBackdrop = if (blurBars) backdrop else null
     val topBarStyle = LocalUserPreferences.current.topBarStyle
     val collapseTabs = LocalUserPreferences.current.collapseTabsOnScroll
     val tabScrollThreshold = with(LocalDensity.current) { 12.dp.toPx() }
@@ -64,14 +68,14 @@ fun MiuixScaffold(
                 if (topBar != null) {
                     Box(Modifier.topBarTap()) {
                         val background = when {
-                            topBarColor != containerColor || backdrop == null -> Modifier.background(topBarColor)
-                            topBarStyle == TopBarStyle.OS4 -> Modifier.progressiveBarBlur(backdrop)
-                            else -> Modifier.barBlur(backdrop)
+                            topBarColor != containerColor || barBackdrop == null -> Modifier.background(topBarColor)
+                            topBarStyle == TopBarStyle.OS4 -> Modifier.progressiveBarBlur(barBackdrop)
+                            else -> Modifier.barBlur(barBackdrop)
                         }
                         Box(Modifier.matchParentSize().then(background))
                         CompositionLocalProvider(
-                            LocalBarColor provides if (backdrop != null && topBarColor == containerColor) Color.Transparent else topBarColor,
-                            LocalBarBackdrop provides backdrop,
+                            LocalBarColor provides if (barBackdrop != null && topBarColor == containerColor) Color.Transparent else topBarColor,
+                            LocalBarBackdrop provides barBackdrop,
                         ) {
                             CompactBar { topBar() }
                         }
@@ -83,14 +87,14 @@ fun MiuixScaffold(
                     Box {
                         val background = when {
                             floatingBottomBar -> Modifier
-                            backdrop != null -> Modifier.barBlur(backdrop)
+                            barBackdrop != null -> Modifier.barBlur(barBackdrop)
                             else -> Modifier.background(containerColor)
                         }
                         Box(Modifier.matchParentSize().then(background))
                         CompositionLocalProvider(
-                            LocalBarColor provides if (backdrop != null && !floatingBottomBar)
+                            LocalBarColor provides if (barBackdrop != null && !floatingBottomBar)
                                 Color.Transparent else containerColor,
-                            LocalBarBackdrop provides backdrop,
+                            LocalBarBackdrop provides barBackdrop,
                         ) {
                             CompactBar { bottomBar() }
                         }

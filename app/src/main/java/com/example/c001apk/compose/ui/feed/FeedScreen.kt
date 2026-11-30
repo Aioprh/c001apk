@@ -507,7 +507,7 @@ fun FeedScreen(
                             Icon(
                                 MiuixIcons.Glass.Reply,
                                 contentDescription = stringResource(R.string.feed_reply_action),
-                                modifier = Modifier.size(24.dp),
+                                modifier = Modifier.size(26.dp),
                             )
                         }
                     }
