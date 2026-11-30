@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -87,6 +89,7 @@ import com.example.c001apk.compose.util.makeToast
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.extended.ExpandMore
@@ -339,6 +342,13 @@ fun FeedScreen(
             }
             val detailInset = ((maxWidth - 800.dp) / 2).coerceAtLeast(FEED_CONTENT_HORIZONTAL_PADDING)
             val replySkeletonCount = ceil(maxHeight.value / 142f).toInt()
+            val openReplyEditor = rememberHapticClick {
+                viewModel.replyId = viewModel.id
+                viewModel.replyUid = viewModel.feedUid
+                viewModel.replyName = viewModel.feedUsername
+                viewModel.replyType = "feed"
+                launchReply()
+            }
             Scaffold(
                 modifier = modifier.fillMaxSize(),
                 topBar = {
@@ -380,19 +390,6 @@ fun FeedScreen(
                         actions = {
                             ReadingSidebarButton(sidebarHidden, onToggleSidebar)
                             if (viewModel.feedState is LoadingState.Success) {
-                                if (isLogin && filterData?.isVoteFeed != true) {
-                                    MiuixToolbarIconButton(
-                                        onClick = rememberHapticClick {
-                                            viewModel.replyId = viewModel.id
-                                            viewModel.replyUid = viewModel.feedUid
-                                            viewModel.replyName = viewModel.feedUsername
-                                            viewModel.replyType = "feed"
-                                            launchReply()
-                                        },
-                                    ) {
-                                        Icon(MiuixIcons.Glass.Reply, contentDescription = stringResource(R.string.feed_reply_action), modifier = Modifier.size(24.dp))
-                                    }
-                                }
                                 val feed = (viewModel.feedState as LoadingState.Success).response
                                 val exportModel = hiltViewModel<FeedExportViewModel>(key = "export-${feed.id}")
                                 var chooseExport by remember(feed.id) { mutableStateOf(false) }
@@ -810,6 +807,30 @@ fun FeedScreen(
                                 isFeed = true,
                             )
                         }
+                    }
+                }
+            }
+
+            // 右下角悬浮回复按钮，替代原顶栏回复入口
+            if (viewModel.feedState is LoadingState.Success && isLogin && filterData?.isVoteFeed != true) {
+                Surface(
+                    onClick = openReplyEditor,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .navigationBarsPadding()
+                        .padding(end = 20.dp, bottom = 24.dp)
+                        .size(56.dp),
+                    shape = CircleShape,
+                    color = MiuixTheme.colorScheme.primary,
+                    contentColor = MiuixTheme.colorScheme.onPrimary,
+                    shadowElevation = 6.dp,
+                ) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Icon(
+                            MiuixIcons.Glass.Reply,
+                            contentDescription = stringResource(R.string.feed_reply_action),
+                            modifier = Modifier.size(24.dp),
+                        )
                     }
                 }
             }

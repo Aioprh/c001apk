@@ -497,7 +497,7 @@ class ReplyActivity :
         val draft = draftKey?.let(draftStore::load) ?: return
         binding.editText.setText(draft.text)
         binding.editText.setSelection(binding.editText.length())
-        binding.checkBox.isChecked = draft.checked
+        binding.checkBox.isChecked = draft.checked && type == "createFeed"
         draft.images.forEach(::addAttachment)
     }
 
@@ -740,8 +740,10 @@ class ReplyActivity :
             updateEditorState()
             return
         }
-        binding.checkBox.text = getString(if (type == "createFeed") R.string.label_private else R.string.editor_reply_forward)
-        binding.checkBox.isReply = type != "createFeed"
+        // 移除“回复并转发”入口：仅在发动态时保留“仅自己可见”选框。
+        binding.checkBox.isVisible = type == "createFeed"
+        binding.checkBox.text = getString(R.string.label_private)
+        binding.checkBox.isReply = false
         binding.title.text = getString(if (type == "createFeed") R.string.feed_publish else R.string.feed_reply)
         binding.publish.actionLabel = getString(if (type == "createFeed") R.string.feed_publish else R.string.editor_publish_reply)
         if (type != "createFeed" && !username.isNullOrEmpty())
